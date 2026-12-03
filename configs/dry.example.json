@@ -1,0 +1,45 @@
+{
+  "model": "sfno",
+  "hours": 4,
+  "dry": true,
+  "teacher_model": "dry-teacher",
+  "student_model": "dry-student",
+  "role_gpus": {
+    "teacher": 0,
+    "student_a": 0,
+    "student_b": 0
+  },
+  "meas_gpus": {
+    "a": 0,
+    "b": 0
+  },
+  "max_rounds": 3,
+  "card_turns": 3,
+  "card_rescue_turns": 1,
+  "repair_submissions": 3,
+  "stuck": 3,
+  "teacher_meas_min": 120,
+  "est_short_min": 2,
+  "est_year_member_min": 2,
+  "student_requests": 1,
+  "n_short": 16,
+  "roll_starts": [
+    "2017010100"
+  ],
+  "roll_steps": 12,
+  "year_steps": 24,
+  "year_members": 2,
+  "probe_year_members": 2,
+  "retest_members": 1,
+  "retest_short": 2,
+  "turn_min": 20,
+  "round_min_left_min": 0,
+  "spend_cap": 1.0,
+  "test_force_first_keep": true,
+  "gpu_wait_min": 720,
+  "allowed_gpus": [
+    0
+  ],
+  "gate2_block": 4,
+  "min_free_gb": 10
+}

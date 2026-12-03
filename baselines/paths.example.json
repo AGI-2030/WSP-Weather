@@ -1,0 +1,13 @@
+{
+ "project": "/path/to/project",
+ "tree": "/path/to/exports/sfno/dev",
+ "dev_tree": "/path/to/exports/sfno/dev",
+ "cache": "/path/to/exports/sfno/cache",
+ "wsp_final": "/path/to/runs/sfno/cands/Sb2_03/.candidate.pt",
+ "wsp_cands": "/path/to/runs/sfno/cands",
+ "ic_dirs": [
+  {"ic": "ic13_dev1718", "w100": "sfno_w100_dev/arco"},
+  {"ic": "ic13_2020", "w100": "ic13_2020/arco"},
+  {"ic": "ic13_2020x", "w100": "ic13_2020x/arco"}
+ ]
+}

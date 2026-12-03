@@ -1,0 +1,13 @@
+# Core (controller, scorecard, tests, table reproduction)
+numpy>=1.24
+scipy>=1.11
+# Models and gradient baselines (GPU)
+torch>=2.2
+# SFNO: loaded through NVIDIA Earth2Studio, which pulls in makani for the SFNO model wrapper
+earth2studio>=0.5.0
+# Pangu-Weather 6h: the ONNX reference run, and the PyTorch port used for editing (MIT licence):
+#   pip install git+https://github.com/Helmholtz-AI-Energy/pangu_weather
+onnxruntime-gpu>=1.17
+# ERA5 download and decoding of the WeatherBench 2 / ARCO-ERA5 zarr chunks (data/)
+numcodecs>=0.12
+# The downloaders also call the `curl` command-line tool, and the agent sandbox needs `bwrap` (bubblewrap).

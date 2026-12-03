@@ -1,0 +1,40 @@
+{
+  "_comment": "Machine configuration of the anneal harness. Copy to configs/machine.json, fill in local paths, and pass with --machine.",
+  "project_root": "/path/to/data-root",
+  "runs_root": "/path/to/wsp-anneal-runs",
+  "exports_root": "/path/to/wsp-anneal-exports",
+  "python_host": "/path/to/python-for-the-controller",
+  "python_env": "/path/to/conda-env-used-inside-the-jail",
+  "bwrap": "/usr/bin/bwrap",
+  "node_dir": "/path/to/node",
+  "claude_dir": "/path/to/agent-cli",
+  "gateway_url": "http://127.0.0.1:14000",
+  "gateway_key_file": "/path/to/secret-key-file",
+  "small_model": "small-fast-model",
+  "thr_year_map": {
+    "retest": {
+      "2020": 2019
+    }
+  },
+  "data": {
+    "ic_dirs": {
+      "dev": "weather/ic13_dev1718",
+      "retest": "weather/ic13_2020"
+    },
+    "w100_dir": "weather/sfno_w100_dev/arco",
+    "era5_1p5_dir": "waterlevel/era5_1p5",
+    "thresholds_v3": "waterlevel/a2v3",
+    "thresholds_v4": "waterlevel/a2v4",
+    "scale_json": "waterlevel/v2check/scale.json",
+    "public_criteria": "waterlevel/public_criteria_v3",
+    "weights": {
+      "sfno": "weather/models/sfno_73ch_small",
+      "pangu6_torch": "weather/models/pangu_weather/pangu_weather_6.onnx",
+      "fcn_v0": "weather/weights"
+    },
+    "frames_dirs": {
+      "dev": "weather/frames_dev1718",
+      "retest": "weather/frames_2020"
+    }
+  }
+}

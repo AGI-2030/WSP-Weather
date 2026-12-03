@@ -1,0 +1,61 @@
+====================================================================================================================
+TABLE 1: Held-Out 2020 Cross-Architecture Evaluation (Pangu-6h: round-2 edit)
+====================================================================================================================
+Model     Method                 | 5d Z500 5d T850 5d T2m | Horizon ClimZ500 ClimT2m SeasT2m  AnomW1  Storm%
+------------------------------------------------------------------------------------------------------------
+SFNO      Original               |   411.3    2.33   1.92 |   365.0    525.7    2.77    1.79   0.164    19.4
+SFNO      GD (Native Loss)       |   410.6    2.32   1.90 |   365.0    523.9    2.86    1.69   0.150    21.4
+SFNO      GD (Drift & Env. Reg.) |   411.3    2.33   1.92 |   365.0    527.1    2.86    1.65   0.163    25.2
+SFNO      WSP (Ours)             |   392.1    2.28   1.87 |   365.0    423.4    1.87    0.43   0.105    14.3
+Pangu-6h  Original               |   378.2    2.15   1.87 |   365.0   1441.0    9.83    6.24   0.405   138.7
+Pangu-6h  GD (Native Loss)       |   399.1    2.17   1.89 |  301.4*  1499.7*  10.01*   7.00*  0.422*  142.1*
+Pangu-6h  GD (Drift & Env. Reg.) |   368.6    2.09   1.84 |   365.0   1370.5    7.39    5.58   0.283   106.3
+Pangu-6h  WSP (Ours)             |   376.1    2.14   1.85 |   365.0    655.4    4.04    2.12   0.209    21.0
+FCN v0    Original               |   504.4    2.50   1.84 |     7.9 Diverged     ---     ---     ---     ---
+FCN v0    GD (Native Loss)       |   507.1    2.51   1.84 |     7.8 Diverged     ---     ---     ---     ---
+FCN v0    GD (Drift & Env. Reg.) |   508.1    2.53   1.89 |     8.0 Diverged     ---     ---     ---     ---
+FCN v0    WSP (Ours)             |   498.5    2.51   1.82 |   101.6      ---     ---     ---     ---     ---
+
+====================================================================================================================
+APPENDIX TABLE: Sinkhorn OT attractor baseline (tuned on 2016-2017), held-out 2020
+====================================================================================================================
+Model     Method                 | 5d Z500 5d T850 5d T2m | Horizon ClimZ500 ClimT2m SeasT2m  AnomW1  Storm%
+------------------------------------------------------------------------------------------------------------
+SFNO      GD (Sinkhorn OT)       |   407.3    2.32   1.91 |  282.2*   534.8*   2.72*   1.69*  0.150*   34.5*
+Pangu-6h  GD (Sinkhorn OT)       |   354.3    1.96   1.67 |   365.0   1519.6   12.03    7.39   0.488   107.3
+FCN v0    GD (Sinkhorn OT)       |   505.3    2.50   1.82 |     7.8 Diverged     ---     ---     ---     ---
+
+====================================================================================================================
+Pangu-6h round-3 edit frozen by the controller (held-out 2020)
+====================================================================================================================
+violations=99.0 | T=59.1
+
+====================================================================================================================
+TABLE 2: SFNO Four-Way Ablation on Held-Out 2020 (gradient arms tuned on 2017-2018, as WSP)
+====================================================================================================================
+Original    : d5 rel=1.0000 | d5 Z500=402.2 | 30d |a1|=1.455 | 30d |hmsl|=170.8 | d5 KE/ERA5 bands 1-9,10-39,40-89,90+ = 0.92 0.78 0.44 0.14 | KE40-89 JJA/DJF=0.37/0.49
+Adapter-GD  : d5 rel=1.0575 | d5 Z500=428.0 | 30d |a1|=0.522 | 30d |hmsl|=205.4 | d5 KE/ERA5 bands 1-9,10-39,40-89,90+ = 0.80 0.63 0.73 0.65 | KE40-89 JJA/DJF=0.82/0.80
+Struct-GD   : d5 rel=1.0036 | d5 Z500=398.4 | 30d |a1|=0.860 | 30d |hmsl|=165.9 | d5 KE/ERA5 bands 1-9,10-39,40-89,90+ = 0.89 0.79 1.01 0.34 | KE40-89 JJA/DJF=0.99/0.93
+WSP (Ours)  : d5 rel=0.9930 | d5 Z500=395.6 | 30d |a1|=0.570 | 30d |hmsl|=156.3 | d5 KE/ERA5 bands 1-9,10-39,40-89,90+ = 0.91 0.78 0.68 0.22 | KE40-89 JJA/DJF=0.70/0.76
+Original    : Horizon=365.0d | ClimZ500=525.7 | ClimT2m=2.77 | SeasT2m=1.79 | AgeoWind=12.7% | StormTrack=19.4% | Viol=61.0 | T=24.2
+Adapter-GD  : Horizon=365.0d | ClimZ500=446.3 | ClimT2m=1.80 | SeasT2m=0.39 | AgeoWind= 5.2% | StormTrack=30.9% | Viol=45.0 | T=17.3
+Struct-GD   : Horizon=365.0d | ClimZ500=460.0 | ClimT2m=1.98 | SeasT2m=0.68 | AgeoWind= 2.4% | StormTrack=19.4% | Viol=36.0 | T=12.1
+WSP (Ours)  : Horizon=365.0d | ClimZ500=423.4 | ClimT2m=1.87 | SeasT2m=0.43 | AgeoWind= 2.3% | StormTrack=14.3% | Viol=25.3 | T=10.3
+Sensitivity record, gradient arms tuned on 2016-2017 (same code and grid):
+  Adapter-GD  : Horizon= 27.4d | Diverged across all 3 members
+  Struct-GD   : Horizon=365.0d | Viol=31.3 | T=10.1
+
+====================================================================================================================
+SFNO B1 Causal Reversal & No-LLM Closed-Form Control (Held-Out 2020; CLS fitted on 2017-2018)
+====================================================================================================================
+original       : 1-step da1=  0.0000 K, dhmsl= +0.00 Pa | 5d a1_err=+0.711 K, hmsl_bias= -7.82 Pa, |hmsl|=30.23 Pa
+u_old_raw      : 1-step da1=-0.0483 K, dhmsl= +7.85 Pa | 5d a1_err=+0.319 K, hmsl_bias=+56.79 Pa, |hmsl|=72.74 Pa
+alpha_1.00     : 1-step da1=-0.0427 K, dhmsl= +6.95 Pa | 5d a1_err=+0.363 K, hmsl_bias=+49.57 Pa, |hmsl|=67.06 Pa
+alpha_0.75     : 1-step da1=-0.0424 K, dhmsl= +6.17 Pa | 5d a1_err=+0.375 K, hmsl_bias=+42.11 Pa, |hmsl|=61.43 Pa
+alpha_0.50     : 1-step da1=-0.0422 K, dhmsl= +5.40 Pa | 5d a1_err=+0.388 K, hmsl_bias=+34.65 Pa, |hmsl|=55.79 Pa
+alpha_0.25     : 1-step da1=-0.0419 K, dhmsl= +4.62 Pa | 5d a1_err=+0.400 K, hmsl_bias=+27.17 Pa, |hmsl|=50.14 Pa
+alpha_0.00     : 1-step da1=-0.0417 K, dhmsl= +3.85 Pa | 5d a1_err=+0.412 K, hmsl_bias=+19.67 Pa, |hmsl|=44.49 Pa
+u_ridge_r      : 1-step da1=-0.0445 K, dhmsl= +2.78 Pa | 5d a1_err=+0.391 K, hmsl_bias=+15.87 Pa, |hmsl|=40.52 Pa
+u_cls_2scalar  : 1-step da1=-0.0454 K, dhmsl= +0.32 Pa | 5d a1_err=+0.422 K, hmsl_bias= -8.36 Pa, |hmsl|=30.45 Pa
+CLS: 1-step |da1|/|dhmsl| = 23.2x that of u_old | 5-day a1 error cut 41% | 5-day |hmsl| = 1.007x Original
+CLS 1-year: Horizon=365.0d | ClimZ500=475.9 | ClimT2m=2.28 | SeasT2m=1.06 | Viol=35.7 | T=13.5

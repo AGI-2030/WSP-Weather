@@ -1,0 +1,19 @@
+{
+  "model": "sfno",
+  "hours": 36,
+  "teacher_model": "llm-teacher",
+  "student_model": "llm-student",
+  "allowed_gpus": [
+    0,
+    1
+  ],
+  "year_members": 4,
+  "probe_year_members": 2,
+  "gate3_formal": "v4",
+  "gate1_formal": "v3",
+  "retest_year": "2020010100",
+  "retest_members": 3,
+  "spend_cap": 250.0,
+  "max_rounds": 5,
+  "student_diag_min": 90
+}

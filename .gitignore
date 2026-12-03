@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+.pytest_cache/
+configs/machine.json
+runs/
+exports/
+*.pt
+*.pth
+*.onnx
+*.ckpt
